@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Новогодний розыгрыш ОРИТ 6</title><style>
+:root{--br:#3a1c05}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Verdana,system-ui,sans-serif;color:var(--br);min-height:100vh;background:#f5a312;background-image:radial-gradient(circle at 50% 38%,#fff3a0 0,#ffd23f 22%,#f9a825 50%,#e8740c 100%);background-attachment:fixed}
+.wrap{max-width:1180px;margin:auto;padding:14px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:6px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo i{font-style:normal;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font:900 18px/1.1 Trebuchet MS,sans-serif;text-align:center;background:radial-gradient(circle at 32% 28%,#fffbe0,#ffd23f 45%,#e69500);box-shadow:inset 0 -6px 12px #b8700066,0 6px 14px #7a3b0055;border:3px solid #fff8}
+h1{margin:0;font-size:clamp(22px,4vw,36px);font-weight:900;color:#fff;text-shadow:0 2px 0 #b35a00,0 4px 12px #7a3b0066}
+.sub{color:#5a2c00;margin-top:2px;font-size:14px;font-weight:bold}
+.prize{display:flex;gap:10px;flex-wrap:wrap}
+.prize div{background:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 6px 14px #7a3b0044;text-align:center}
+.prize b{display:block;font-size:20px;font-weight:900;color:#d35400}
+.prize span{font-size:12px;color:#7a3b00}
+nav{display:flex;gap:2px;margin:16px 0;padding:6px;border-radius:14px;background:linear-gradient(#5a2c08,#3a1c05);box-shadow:0 6px 14px #7a3b0066;flex-wrap:wrap}
+nav button{font:bold 15px "Trebuchet MS",sans-serif;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:transparent;color:#ffd9a0}
+nav button.on{background:linear-gradient(#ffb43a,#e8740c);color:#fff;box-shadow:inset 0 1px 0 #fff8}
+.btn{font:900 16px "Trebuchet MS",sans-serif;border:0;border-radius:14px;padding:13px 26px;cursor:pointer;color:#fff;text-shadow:0 1px 2px #0005;background:linear-gradient(#ffa63a,#e8650c);box-shadow:inset 0 2px 0 #fff6,0 5px 0 #a8400a,0 10px 18px #7a3b0066;display:inline-block}
+.btn:active{transform:translateY(3px)}
+.btn.gold{background:linear-gradient(#7be03a,#2f9e0f);box-shadow:inset 0 2px 0 #fff6,0 5px 0 #1d6b08,0 10px 18px #1d6b0866}
+.btn.sm{padding:8px 14px;font-size:13px}.btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}
+.panel{background:#fffdf5;border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 8px 22px #7a3b0055;border:3px solid #fff;color:#4a2a10}
+.panel h3{font-size:19px;font-weight:900;color:#d35400;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.ticket{position:relative;border-radius:18px;padding:14px;background:#fff;border:3px solid #fff;box-shadow:0 8px 18px #7a3b0055;overflow:hidden}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,#e8650c 0 14px,#ffd23f 14px 28px)}
+.ticket .top{display:flex;justify-content:space-between;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#d35400;margin:8px 0 10px}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.c{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-weight:900;font-size:18px;background:linear-gradient(#fff,#ffe9b5);border:2px solid #f0b34a;box-shadow:inset 0 -3px 0 #f0b34a55}
+.c.m{background:radial-gradient(circle at 35% 30%,#a6f06a,#2f9e0f);border-color:#1d6b08;color:#fff;text-shadow:0 1px 2px #0006;transform:scale(1.06)}
+.ticket .foot{margin-top:12px;font-size:13px;display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;padding:6px 12px;border-radius:99px;background:#fff1cf;border:2px solid #f0b34a;font-weight:900;font-size:13px}
+.ticket.win{border-color:#2f9e0f;box-shadow:0 0 0 4px #7be03a,0 0 40px #fff}
+input,textarea,select{font:16px "Trebuchet MS",sans-serif;padding:13px 15px;border-radius:12px;border:2px solid #f0b34a;width:100%;background:#fff;color:var(--br);outline:none}
+textarea{min-height:100px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mono{font-family:ui-monospace,Menlo,monospace;word-break:break-all;background:#fff1cf;border:2px dashed #f0b34a;padding:12px;border-radius:12px;font-size:12px}
+.hero{text-align:center}
+.pill{display:inline-block;background:#fff;color:#d35400;font-weight:900;letter-spacing:.12em;padding:8px 26px;border-radius:30px;box-shadow:0 6px 14px #7a3b0055}
+.tiles{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;min-height:74px}
+.tile{width:68px;height:68px;border-radius:14px;background:#fff;display:grid;place-items:center;font:900 32px "Trebuchet MS";box-shadow:0 8px 16px #7a3b0066,inset 0 -4px 0 #f0d9a8}
+.ball{width:270px;height:270px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font:900 112px "Trebuchet MS",sans-serif;position:relative;background:radial-gradient(circle at 32% 26%,#fffde0 0,#ffe45c 30%,#ffc107 62%,#e08a00 100%);box-shadow:inset 0 -18px 34px #b8700077,0 24px 40px #7a3b0077,0 0 0 8px #ffffff55;text-shadow:0 3px 0 #fff9}
+.ball::after{content:"";position:absolute;left:14%;top:8%;width:42%;height:24%;border-radius:50%;background:linear-gradient(#fff9,#fff0);transform:rotate(-24deg)}
+.ball.pop{animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-180deg);opacity:0}100%{transform:scale(1)}}
+.gar{background:#fff;display:inline-block;border-radius:16px;padding:10px 22px;box-shadow:0 6px 14px #7a3b0055;margin-bottom:16px}
+.gar b{color:#d35400;font-size:22px}
+.board{display:grid;grid-template-columns:repeat(15,1fr);gap:6px}
+.b{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:#fff1cf;color:#b8873a;font-size:13px;font-weight:900}
+.b.d{background:radial-gradient(circle at 35% 30%,#ffe45c,#e08a00);color:var(--br)}
+.win-row{display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:16px;margin:8px 0;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(#7be03a,#2f9e0f);box-shadow:0 5px 0 #1d6b08}
+.win-row small{color:#e6ffd0;font-weight:400}
+.pk{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:600px;margin:16px auto}
+.pk button{aspect-ratio:1;border:2px solid #f0b34a;border-radius:10px;background:linear-gradient(#fff,#ffe9b5);color:var(--br);font:900 15px "Trebuchet MS",sans-serif;cursor:pointer}
+.pk button.s{background:radial-gradient(circle at 35% 30%,#a6f06a,#2f9e0f);border-color:#1d6b08;color:#fff}
+.hide{display:none!important}.center{text-align:center}small{color:#8a5a20}
+#ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#3a1c05cc;padding:18px}
+#ov>div{max-width:520px;width:100%;text-align:center;padding:34px 26px;border-radius:28px;background:radial-gradient(circle at 50% 0,#fff8c4,#ffd23f 60%,#f29b0f);border:5px solid #fff;box-shadow:0 0 90px #fff8;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+#ov h2{font-size:30px;margin:6px 0;color:#d35400;text-shadow:0 2px 0 #fff}
+#ov .nm{font-size:38px;font-weight:900;margin:12px 0}
+#ov .pz{font-size:19px;color:#7a3b00;font-weight:900}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;color:#d35400;padding:8px;border-bottom:2px solid #f0b34a}.tbl td{padding:8px;border-bottom:1px solid #f3e1b8}
+.ok{color:#2f9e0f;font-weight:900}.no{color:#c0392b;font-weight:900}
+.alert{background:linear-gradient(#ff5a4a,#c0160a);color:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 0 0 4px #fff,0 0 36px #ff3b2a;animation:pulse 1s infinite alternate}
+.warn{background:#fff1cf;border:2px solid #f0b34a;border-radius:14px;padding:12px;margin-bottom:12px}
+@keyframes pulse{to{transform:scale(1.015)}}
+#vw .ball{width:340px;height:340px;font-size:140px}#vw .tile{width:84px;height:84px;font-size:40px}#vw .win-row{font-size:22px}
+@media(max-width:560px){.board{grid-template-columns:repeat(10,1fr)}.ball{width:200px;height:200px;font-size:80px}.tile{width:54px;height:54px;font-size:26px}}
+</style></head><body><canvas id="cf"></canvas>
+<div class="wrap"><header><div class="logo"><i>15<br>из 90</i><div><h1>Новогодний розыгрыш ОРИТ 6</h1><div class="sub">Составь билет из 15 чисел · победителей выбирает удача в прямом эфире</div></div></div><div class="prize"><div><b>100 000 ₽</b><span>призовой фонд</span></div><div><b>5 × 20 000 ₽</b><span>победителей</span></div><div style="background:linear-gradient(#fff8c4,#ffd23f)"><b>СУПЕРПРИЗ 100 000 ₽</b><span>15 из 15 за 15 бочонков</span></div></div></header>
+<nav><button id="t1" class="on">Билеты</button><button id="t2">Розыгрыш</button><button id="t3">Проверка</button><button id="t4">Правила</button><button id="t5">Организатор</button></nav>
+<section id="p1"></section><section id="p2" class="hide"></section><section id="p3" class="hide"></section><section id="p4" class="hide"></section><section id="p5" class="hide"></section></div>
+<div id="vw" class="hide"></div><div id="ov" class="hide"></div><script>
+const SB="https://dxydirwsphrnxigewcvh.supabase.co",KEY="sb_publishable_hesXH20niCOn_igtXwKwsw_RxSX-lgi";
+const PRIZE=20000,WINNERS=5,PICK=15,SUPER=100000,VIEW=/[?&]view=1/.test(location.search);
+const PRIZEHTML=`<div class="prize"><div><b>100 000 ₽</b><span>призовой фонд</span></div><div><b>5 × 20 000 ₽</b><span>победителей</span></div><div style="background:linear-gradient(#fff8c4,#ffd23f)"><b>СУПЕРПРИЗ 100 000 ₽</b><span>15 из 15 за 15 бочонков</span></div></div>`;
+async function rpc(fn,a){const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.hint))||"Ошибка сервера ("+r.status+")");return j}
+function sha256(str){const m=Math.pow,W=m(2,32);const b=new TextEncoder().encode(str);const H=[],K=[];let pc=0,c={};
+for(let x=2;pc<64;x++){if(!c[x]){for(let i=0;i<313;i+=x)c[i]=x;H[pc]=(m(x,.5)*W)|0;K[pc++]=(m(x,1/3)*W)|0}}
+const l=b.length*8,n=((b.length+9+63)>>6)<<4,w=new Uint32Array(n);
+for(let i=0;i<b.length;i++)w[i>>2]|=b[i]<<(24-8*(i&3));w[b.length>>2]|=0x80<<(24-8*(b.length&3));w[n-1]=l;
+let h=H.slice(0,8);const rr=(v,a)=>(v>>>a)|(v<<(32-a));
+for(let j=0;j<n;j+=16){const s=new Array(64);for(let i=0;i<64;i++){if(i<16)s[i]=w[j+i];else{const a=s[i-15],e=s[i-2];s[i]=(s[i-16]+(rr(a,7)^rr(a,18)^(a>>>3))+s[i-7]+(rr(e,17)^rr(e,19)^(e>>>10)))|0}}
+let [a,bb,cc,d,e,f,g,hh]=h;
+for(let i=0;i<64;i++){const t1=(hh+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+K[i]+s[i])|0;const t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&bb)^(a&cc)^(bb&cc)))|0;hh=g;g=f;f=e;e=(d+t1)|0;d=cc;cc=bb;bb=a;a=(t1+t2)|0}
+h=[(h[0]+a)|0,(h[1]+bb)|0,(h[2]+cc)|0,(h[3]+d)|0,(h[4]+e)|0,(h[5]+f)|0,(h[6]+g)|0,(h[7]+hh)|0]}
+return h.map(v=>(v>>>0).toString(16).padStart(8,"0")).join("")}
+function seqOf(seed){const a=Array.from({length:90},(_,i)=>i+1);for(let i=89;i>0;i--){const j=parseInt(sha256(seed+":balls:"+i).slice(0,8),16)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function snap(tk,reg){return Object.keys(tk).sort().map(k=>k+"="+tk[k].slice().sort((a,b)=>a-b).join(",")+"@"+((reg&&reg[k])?reg[k].n+"/"+reg[k].t:"")).join(";")}
+function finalSeed(secret,phrase,tk,reg){return sha256(secret+"|"+phrase+"|"+snap(tk,reg))}
+function calcWinners(tk,seq,upto,reg){const marked=new Set(),won=[],done=new Set();const names=Object.keys(tk);
+for(let k=0;k<upto&&won.length<WINNERS;k++){marked.add(seq[k]);
+const cand=names.filter(n=>!done.has(n)&&tk[n].every(x=>marked.has(x))).sort((a,b)=>(reg[a].n-reg[b].n));
+for(const n of cand){if(won.length>=WINNERS)break;done.add(n);won.push({place:won.length+1,name:n,ball:k+1,tie:cand.length>1})}}
+return won}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let ST=null,TOK=sessionStorage.getItem("o6u")||"",ATOK=sessionStorage.getItem("o6a")||"",OFF=0,lastKey="",cur=new Set(),who="",pwVal="",pw2Val="",timer=null,busy=false,prevW=-1,superSeen=false,ADMPW="";
+const ADM=()=>!!(ST&&ST.admin);
+const srv=()=>Date.now()+OFF;
+const T=k=>Date.parse(ST[k]);
+const isOpen=()=>ST.test||(srv()>=T("open_at")&&srv()<T("close_at"));
+const isDraw=()=>ST.test||srv()>=T("draw_at");
+const fmt=t=>new Date(t).toLocaleString("ru");
+function cd(t){let s=Math.max(0,Math.floor((t-srv())/1000));const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;const f=n=>String(n).padStart(2,"0");return (d?d+" д ":"")+f(hh)+":"+f(m)+":"+f(s)}
+function D(){const tk={},reg={};(ST.tickets||[]).forEach(t=>{tk[t.name]=t.nums;reg[t.name]={n:t.n,t:t.t}});const dr=ST.dr||[];
+return{tk,reg,dr,w:ST.started?calcWinners(tk,dr,dr.length,reg):[]}}
+function superList(){const d=D();if(!ST.started||d.dr.length<15)return[];const f=new Set(d.dr.slice(0,15));return Object.keys(d.tk).filter(n=>d.tk[n].every(v=>f.has(v)))}
+function superAlive(){const d=D();const x=d.dr.slice(0,15);return Object.keys(d.tk).filter(n=>x.every(v=>d.tk[n].includes(v)))}
+function radar(){if(!ST.started)return null;const d=D(),mk=new Set(d.dr),wt=new Set(d.w.map(x=>x.name));
+return Object.keys(d.tk).filter(n=>!wt.has(n)).map(n=>{const need=d.tk[n].filter(v=>!mk.has(v));return{name:n,left:need.length,need,n:d.reg[n].n}}).sort((a,b)=>a.left-b.left||a.n-b.n)}
+function critical(){const r=radar();if(!r||D().w.length>=WINNERS)return[];return r.filter(x=>x.left==1)}
+async function poll(){try{const s=await rpc("public_state",{p_tok:TOK||null,p_atok:ATOK||null});OFF=Date.parse(s.now)-Date.now();
+if(TOK&&!s.me){TOK="";sessionStorage.removeItem("o6u")}if(ATOK&&!s.admin){ATOK="";sessionStorage.removeItem("o6a")}
+const key=JSON.stringify(Object.assign({},s,{now:0}));const first=!ST;ST=s;const cn=$("conn");if(cn)cn.classList.add("hide");
+if(key!==lastKey){lastKey=key;onState(first)}}catch(e){const cn=$("conn");if(cn){cn.classList.remove("hide");cn.textContent="Нет связи с сервером: "+e.message}}}
+function onState(first){if(ST.started){const d=D();
+if(prevW<0)prevW=d.w.length;
+else if(d.w.length>prevW){const nw=d.w.slice(prevW);prevW=d.w.length;if(ADM()||VIEW){stopAuto();announce(nw,d.w.length>=WINNERS)}}
+const sl=superList();if(!superSeen&&sl.length){superSeen=true;if(!first&&(ADM()||VIEW)){stopAuto();announceSuper(sl)}}
+if(ADM()&&critical().length&&!first){stopAuto();[988,988,988].forEach((f,i)=>beep(f,.22,i*.32))}}
+renderAll()}
+function renderAll(){if(VIEW){renderView();return}
+const a=document.activeElement;if(!(a&&["INPUT","SELECT","TEXTAREA"].includes(a.tagName)&&$("p1").contains(a)))r1();
+const b=document.activeElement;if(!(b&&["INPUT","TEXTAREA"].includes(b.tagName)&&$("p2").contains(b)))r2();
+if(!(b&&b.tagName==="INPUT"&&$("p5").contains(b)))r5();
+$("t5").textContent=(ADM()&&critical().length)?"Организатор ⚠":"Организатор"}
+function regBanner(){if(ST.test)return `<div class="panel center warn">ТЕСТОВЫЙ РЕЖИМ: ограничения по датам отключены. Данные можно сбросить.</div>`;
+const n=srv();
+if(n<T("open_at"))return `<div class="panel center hero"><div class="pill">РЕГИСТРАЦИЯ ОТКРОЕТСЯ 24.12.2026 В 15:00 (МСК)</div><div style="font:900 52px Trebuchet MS;color:#d35400;margin:14px 0" id="cd" data-t="open_at">${cd(T("open_at"))}</div></div>`;
+if(n<T("close_at"))return `<div class="panel center hero"><div class="pill">РЕГИСТРАЦИЯ ОТКРЫТА · ДО 29.12.2026 18:00 (МСК)</div><div style="font:900 44px Trebuchet MS;color:#d35400;margin:14px 0" id="cd" data-t="close_at">${cd(T("close_at"))}</div><div>До конца регистрации</div></div>`;
+return `<div class="panel center"><div class="pill">РЕГИСТРАЦИЯ ЗАКРЫТА</div><p>Розыгрыш состоится 30.12.2026 в 14:00 (МСК)</p></div>`}
+setInterval(()=>{if(!ST)return;const e=$("cd");if(e)e.textContent=cd(T(e.dataset.t));const e2=$("cd2");if(e2)e2.textContent=cd(T("draw_at"))},1000);
+setInterval(poll,2000);
+function sealed(p){return `<div class="ticket"><div class="top"><span>Билет № ${p.n}</span><span>ОРИТ 6 · 2027</span></div><div class="cells">${Array.from({length:PICK},()=>`<div class="c">🔒</div>`).join("")}</div><div class="foot"><span class="badge">${esc(p.name)}</span><span class="badge">${new Date(p.t).toLocaleTimeString("ru")}</span></div></div>`}
+function tCard(name,nums,n,t,marked,win){return `<div class="ticket ${win?"win":""}"><div class="top"><span>Билет № ${n}</span><span>ОРИТ 6 · 2027</span></div><div class="cells">${nums.slice().sort((a,b)=>a-b).map(v=>`<div class="c ${marked&&marked.has(v)?"m":""}">${v}</div>`).join("")}</div><div class="foot"><span class="badge">${esc(name)}</span><span class="badge">${new Date(t).toLocaleTimeString("ru")}</span></div></div>`}
+function nTicket(nums,n,marked,left){return `<div class="ticket"><div class="top"><span>Билет № ${n}</span><span>ОРИТ 6 · 2027</span></div><div class="cells">${nums.slice().sort((a,b)=>a-b).map(v=>`<div class="c ${marked&&marked.has(v)?"m":""}">${v}</div>`).join("")}</div><div class="foot"><span class="badge">осталось ${left}</span></div></div>`}
+function authErr(m){const e=$("err");if(e)e.textContent=m}
+function r1(){if(!ST){$("p1").innerHTML=`<div id="conn" class="panel center">Загрузка…</div>`;return}
+let h=`<div id="conn" class="panel center warn hide"></div>`+regBanner();const P=ST.participants,have=P.filter(p=>p.has);
+h+=`<div class="panel center">Билетов составлено: <b>${have.length}</b> из ${P.length}. Каждый выбирает ровно <b>${PICK}</b> чисел из 90. Готовые билеты запечатываются и открываются на старте.</div>`;
+if(!ST.started){
+if(!ST.me){h+=`<div class="panel"><h3>Вход участника</h3><p>Выберите себя в списке. Если вы здесь впервые, придумайте пароль и нажмите «Создать аккаунт». Пароль знаете только вы: организатор может лишь сбросить его.</p>
+<select onchange="who=this.value"><option value="">— выберите участника —</option>${P.map(p=>`<option value="${esc(p.name)}" ${p.name==who?"selected":""}>${esc(p.name)}${p.has?" ✔ билет есть":""}</option>`).join("")}</select>
+<input type="password" autocomplete="off" placeholder="Пароль" value="${esc(pwVal)}" oninput="pwVal=this.value" style="margin-top:10px">
+<input type="password" autocomplete="off" placeholder="Повторите пароль (только при создании аккаунта)" value="${esc(pw2Val)}" oninput="pw2Val=this.value" style="margin-top:10px">
+<div class="row" style="margin-top:14px"><button class="btn gold" onclick="login()">Войти</button><button class="btn" onclick="signup()">Создать аккаунт</button></div><p id="err" class="center" style="color:#c0392b;font-weight:bold"></p></div>`}
+else if(ST.me.ticket){h+=`<div class="panel center"><h3>Здравствуйте, ${esc(ST.me.name)}!</h3><p>Ваш билет № ${ST.me.n} запечатан и изменению не подлежит. Для остальных числа скрыты до старта.</p><div class="grid" style="max-width:340px;margin:auto">${tCard(ST.me.name,ST.me.ticket,ST.me.n,ST.me.t,null,false)}</div><br><button class="btn sm" onclick="logout()">Выйти</button></div>`}
+else{h+=`<div class="panel"><h3>Билет участника: ${esc(ST.me.name)}</h3><div class="center">Выбрано: <b>${cur.size}</b> / ${PICK}</div>
+<div class="pk">${Array.from({length:90},(_,i)=>`<button class="${cur.has(i+1)?"s":""}" onclick="tg(${i+1})">${i+1}</button>`).join("")}</div>
+<div class="row" style="justify-content:center"><button class="btn gold" ${isOpen()?"":"disabled"} onclick="saveT()">Запечатать билет</button><button class="btn" onclick="rnd()">Случайный выбор</button><button class="btn sm" onclick="cur=new Set();r1()">Очистить</button><button class="btn sm" onclick="logout()">Выйти</button></div><p id="err" class="center" style="color:#c0392b;font-weight:bold"></p></div>`}
+if(have.length)h+=`<div class="grid">${have.sort((a,b)=>a.n-b.n).map(sealed).join("")}</div>`}
+else{h+=`<div class="grid">${(ST.tickets||[]).sort((a,b)=>a.n-b.n).map(t=>tCard(t.name,t.nums,t.n,t.t,null,false)).join("")}</div>`}
+$("p1").innerHTML=h}
+function tg(n){cur.has(n)?cur.delete(n):(cur.size<PICK&&cur.add(n));r1()}
+function rnd(){const pool=[];for(let i=1;i<=90;i++)if(!cur.has(i))pool.push(i);while(cur.size<PICK){const a=new Uint32Array(1);crypto.getRandomValues(a);cur.add(pool.splice(a[0]%pool.length,1)[0])}r1()}
+async function signup(){if(!who)return authErr("Выберите участника");if(pwVal.length<4)return authErr("Пароль — минимум 4 символа");if(pwVal!==pw2Val)return authErr("Пароли не совпадают");
+try{TOK=await rpc("signup",{p_name:who,p_pw:pwVal});sessionStorage.setItem("o6u",TOK);who="";pwVal="";pw2Val="";cur=new Set();await poll();r1()}catch(e){authErr(e.message)}}
+async function login(){if(!who)return authErr("Выберите участника");
+try{const t=await rpc("login",{p_name:who,p_pw:pwVal});if(!t)return authErr("Неверный пароль");TOK=t;sessionStorage.setItem("o6u",TOK);who="";pwVal="";pw2Val="";cur=new Set();await poll();r1()}catch(e){authErr(e.message)}}
+function logout(){TOK="";sessionStorage.removeItem("o6u");cur=new Set();ST.me=null;r1()}
+async function saveT(){if(cur.size!=PICK)return authErr("Нужно ровно "+PICK+" чисел");
+try{await rpc("register_ticket",{p_tok:TOK,p_nums:[...cur]});cur=new Set();await poll();r1()}catch(e){authErr(e.message)}}
+function superPanel(){const d=D(),sl=superList(),al=superAlive();let b;
+if(d.dr.length<15)b=`Билет должен целиком совпасть с первыми 15 бочонками. Выпало <b>${d.dr.length}</b> из 15${d.dr.length?`, в игре ещё билетов: <b>${al.length}</b>`:""}.`;
+else b=sl.length?`<b style="color:#2f9e0f;font-size:20px">Суперприз выигран: ${sl.map(esc).join(", ")}!</b>`:"Первые 15 бочонков не совпали ни с одним билетом: суперприз не разыгран.";
+return `<div class="panel center"><h3>Суперприз ${SUPER.toLocaleString("ru")} ₽</h3><p>${b}</p></div>`}
+function drawBlocks(forView){const d=D(),dr=d.dr,last=dr[dr.length-1],mk=new Set(dr);let h=`<div class="panel center hero"><div class="pill">РЕЗУЛЬТАТЫ</div><div class="tiles">${dr.slice(-6).reverse().map(x=>`<div class="tile">${x}</div>`).join("")}</div><div class="ball ${dr.length?"pop":""}">${last||"?"}</div><div class="gar">Выпало <b>${dr.length}</b> из 90</div>__CTRL__</div>`;
+h+=superPanel();
+h+=`<div class="panel"><div class="board">${Array.from({length:90},(_,i)=>`<div class="b ${mk.has(i+1)?"d":""}">${i+1}</div>`).join("")}</div></div>`;
+const wt=new Set(d.w.map(x=>x.name));
+const prog=Object.keys(d.tk).filter(n=>!wt.has(n)).map(n=>({n,left:d.tk[n].filter(v=>!mk.has(v)).length})).sort((a,b)=>a.left-b.left||d.reg[a.n].n-d.reg[b.n].n).slice(0,6);
+h+=`<div class="panel"><h3>Ближе всех к победе</h3><div class="grid">${prog.map(p=>nTicket(d.tk[p.n],d.reg[p.n].n,mk,p.left)).join("")}</div></div>`;
+if(d.w.length)h+=`<div class="panel"><h3>Победители (закрыли все ${PICK} чисел)</h3>${d.w.map(x=>`<div class="win-row">${x.place}. ${esc(x.name)} · ${PRIZE.toLocaleString("ru")} ₽ <small>(бочонок №${x.ball}${x.tie?", раньше зарегистрирован билет":""})</small></div>`).join("")}</div>`;
+return h}
+function r2(){if(!ST)return;let h="";
+if(ADM())h+=`<div class="row" style="margin-bottom:14px"><button class="btn" onclick="openView()">Открыть окно показа</button><small>Выведите окно на проектор: только номера билетов, без фамилий</small></div>`;
+h+=`<div class="panel"><h3>Фиксация секрета</h3>`;
+if(!ST.commit)h+=ADM()?`<p>Организатор создаёт секретное число на сервере. Показывается только его отпечаток SHA-256. Опубликуйте отпечаток в чате команды <b>до</b> начала регистрации.</p><button class="btn gold" onclick="doCommit()">Зафиксировать отпечаток</button>`:`<p>Организатор ещё не зафиксировал отпечаток секрета.</p>`;
+else h+=`<p>Отпечаток секрета (SHA-256):</p><div class="mono">${ST.commit}</div>`;
+h+=`</div>`;
+if(!ST.started){const n=ST.participants.filter(p=>p.has).length;
+h+=`<div class="panel"><h3>Запуск в прямом эфире</h3><p>Розыгрыш начнётся 30.12.2026 в 14:00 (МСК). ${isDraw()?"":"До начала: <b id=\"cd2\">"+cd(T("draw_at"))+"</b>"}</p><p>Билетов в игре: <b>${n}</b>. Участники называют по числу или слову — это «фраза команды». Порядок бочонков считает сервер из секрета, фразы и всех билетов.</p>`;
+if(ADM())h+=`<input id="phrase" placeholder="Числа/слова от участников"><br><br><button class="btn gold" ${(!ST.commit||n<WINNERS||!isDraw())?"disabled":""} onclick="doStart()">Закрыть приём и начать</button>`;
+h+=`</div>`}
+else{const ctrl=ADM()?`<div class="row" style="justify-content:center"><button class="btn gold" ${ST.fin?"disabled":""} onclick="nextBall()">Следующий бочонок</button><button class="btn" ${ST.fin?"disabled":""} onclick="auto()">${timer?"Пауза":"Авто"}</button></div>`:"";
+h+=drawBlocks().replace("__CTRL__",ctrl);
+if(ST.fin&&ST.secret)h+=`<div class="panel"><h3>Протокол для проверки</h3><p>Секрет раскрыт. Любой может пересчитать результат во вкладке «Проверка».</p><textarea readonly onclick="this.select()">${esc(protocol())}</textarea></div>`}
+$("p2").innerHTML=h}
+function protocol(){const d=D();return JSON.stringify({event:"ORIT6 New Year lottery",commit:ST.commit,secret:ST.secret,phrase:ST.phrase,tickets:d.tk,reg:d.reg},null,1)}
+async function doCommit(){try{await rpc("admin_commit",{p_tok:ATOK});await poll()}catch(e){alert(e.message)}}
+async function doStart(){const ph=$("phrase").value.trim();if(ph.length<3){alert("Введите фразу команды");return}
+try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}beep(440,.05);
+try{await rpc("admin_start",{p_tok:ATOK,p_phrase:ph});prevW=-1;await poll()}catch(e){alert(e.message)}}
+async function nextBall(){if(busy)return;busy=true;try{await rpc("admin_next",{p_tok:ATOK});await poll()}catch(e){stopAuto();alert(e.message)}busy=false}
+function stopAuto(){clearInterval(timer);timer=null}
+function auto(){if(timer){stopAuto();r2();return}timer=setInterval(nextBall,2000);r2()}
+function r3(){$("p3").innerHTML=`<div class="panel"><h3>Как проверить честность</h3>
+<ol><li>До регистрации в чате опубликован отпечаток SHA-256 секрета организатора (он хранится на сервере).</li><li>Участники составляют и запечатывают билеты. Чужих чисел никто не видит до старта.</li><li>Зерно = SHA-256(секрет + фраза команды + все билеты с номерами и временем регистрации). Порядок бочонков создаётся только после этого.</li><li>Когда розыгрыш завершён, секрет и фраза раскрываются. Протокол пересчитывается независимо: отпечаток, порядок бочонков, победители.</li></ol>
+<div class="row"><button class="btn sm" onclick="fillProto()">Подставить протокол с сервера</button></div><br>
+<textarea id="proto" placeholder="Протокол (JSON)"></textarea><br><br><button class="btn gold" onclick="verify()">Проверить</button><div id="vres" style="margin-top:12px"></div></div>`}
+function fillProto(){if(ST&&ST.fin&&ST.secret)$("proto").value=protocol();else alert("Протокол появится после завершения розыгрыша")}
+function verify(){const el=$("vres");try{const p=JSON.parse($("proto").value);const ok=sha256(p.secret)===p.commit;
+const fs=finalSeed(p.secret,p.phrase,p.tickets,p.reg);const sq=seqOf(fs);const w=calcWinners(p.tickets,sq,90,p.reg);
+const f=new Set(sq.slice(0,15));const sl=Object.keys(p.tickets).filter(n=>p.tickets[n].every(v=>f.has(v)));
+const srvOk=ST&&ST.started?JSON.stringify(sq.slice(0,ST.dr.length))===JSON.stringify(ST.dr):null;
+el.innerHTML=`<div class="win-row" style="${ok?"":"background:#c0392b"}">${ok?"Отпечаток совпадает с секретом":"Отпечаток НЕ совпадает"}</div>${srvOk===null?"":`<div class="win-row" style="${srvOk?"":"background:#c0392b"}">${srvOk?"Бочонки сервера совпали с пересчётом":"Бочонки сервера НЕ совпали с пересчётом"}</div>`}<p>Первые 20 бочонков: <b>${sq.slice(0,20).join(", ")}</b></p><p>Суперприз: <b>${sl.length?sl.join(", "):"не выигран"}</b></p>${w.map(x=>`<div class="win-row">${x.place}. ${esc(x.name)} · на бочонке №${x.ball}</div>`).join("")}`}catch(e){el.textContent="Ошибка протокола: "+e.message}}
+function r4(){$("p4").innerHTML=`<div class="panel"><h3>Правила</h3><ul>
+<li>Призовой фонд 100 000 ₽: 5 призов по ${PRIZE.toLocaleString("ru")} ₽. Организатор — Абрамкин Н.А. — в розыгрыше не участвует.</li>
+<li>Регистрация: с 24.12.2026 15:00 до 29.12.2026 18:00 по Москве. Каждый участник сам создаёт аккаунт со своим паролем; организатор может только сбросить пароль. После закрытия регистрации билеты не принимаются.</li>
+<li>Розыгрыш состоится 30.12.2026 в 14:00 по Москве в прямом эфире.</li>
+<li>Каждый участник выбирает ровно ${PICK} разных чисел от 1 до 90 вручную или кнопкой «Случайный выбор». Билеты запечатываются и открываются на старте. Одинаковых билетов быть не может.</li>
+<li>Суперприз ${SUPER.toLocaleString("ru")} ₽ получает тот, чей билет целиком совпал с первыми 15 бочонками (порядок не важен). Он выдаётся сверх основного фонда.</li>
+<li>Бочонки выпадают в порядке, созданном сервером из секрета, фразы команды и всех билетов.</li>
+<li>Побеждает тот, кто первым закрыл все ${PICK} чисел. Победителей 5, каждый получает ${PRIZE.toLocaleString("ru")} ₽. Один участник выигрывает один раз.</li>
+<li>Если на одном бочонке закрылось больше билетов, чем осталось мест, приз получают те, чей билет зарегистрирован раньше. Номер и время регистрации ставит сервер.</li></ul></div>`}
+async function admLogin(){const pw=$("apw").value;try{const t=await rpc("admin_login",{p_pw:pw});if(!t){alert("Неверный пароль");return}ATOK=t;sessionStorage.setItem("o6a",t);await poll();r2();r5()}catch(e){alert(e.message)}}
+async function resetPw(name){if(confirm("Сбросить пароль участника "+name+"? Он сам создаст новый.")){try{await rpc("admin_reset_pw",{p_tok:ATOK,p_name:name});await poll()}catch(e){alert(e.message)}}}
+async function resetTest(){if(confirm("Удалить все билеты и сбросить розыгрыш (только тестовый режим)?")){try{await rpc("admin_reset_test",{p_tok:ATOK});prevW=-1;superSeen=false;lastKey="";await poll()}catch(e){alert(e.message)}}}
+function dl(name,txt,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+function exportCsv(){const rows=[["№","Участник","Аккаунт","Билет","№ регистрации","Время"]].concat(ST.participants.map((p,i)=>[i+1,p.name,p.acct?"да":"нет",p.has?"да":"нет",p.n||"",p.t?fmt(p.t):""]));dl("orit6_registrations.csv","\ufeff"+rows.map(r=>r.join(";")).join("\n"),"text/csv")}
+function r5(){if(!ST)return;const el=$("p5");
+if(!ADM()){el.innerHTML=`<div class="panel center"><h3>Вход для организатора</h3><p>Абрамкин Н.А.</p><input id="apw" type="password" placeholder="Пароль организатора" style="max-width:340px" onkeydown="if(event.key==='Enter')admLogin()"><br><br><button class="btn gold" onclick="admLogin()">Войти</button></div>`;return}
+const P=ST.participants,reg=P.filter(p=>p.has).length,na=P.filter(p=>p.acct).length;let h="";
+if(ST.started){const crit=critical(),r=radar(),w=D().w;
+if(crit.length){const g={};crit.forEach(x=>{(g[x.need[0]]=g[x.need[0]]||[]).push(x)});
+h+=`<div class="alert"><b style="font-size:20px">ВНИМАНИЕ! ДО ПОБЕДИТЕЛЯ ОСТАЛСЯ 1 БОЧОНОК</b>${Object.keys(g).map(k=>`<div style="margin-top:8px">Если выпадет <b>№${k}</b> → победит: <b>${g[k].map(x=>esc(x.name)+" (рег. №"+x.n+")").join(", ")}</b></div>`).join("")}</div>`}
+else if(w.length<WINNERS)h+=`<div class="warn">Пока ни у кого не остался один бочонок до победы.</div>`;
+const two=r.filter(x=>x.left==2);if(two.length&&w.length<WINNERS)h+=`<div class="warn">Осталось 2 бочонка: ${two.map(x=>esc(x.name)+" (нужны "+x.need.join(" и ")+")").join("; ")}</div>`;
+if(ST.dr.length>=1&&ST.dr.length<=15){const al=superAlive();h+=`<div class="warn">Суперприз: в игре билетов — <b>${al.length}</b>${al.length&&al.length<=5?" ("+al.map(esc).join(", ")+")":""}</div>`}
+if(w.length)h+=`<div class="panel"><h3>Победители</h3>${w.map(x=>`<div class="win-row">${x.place}. ${esc(x.name)} · ${PRIZE.toLocaleString("ru")} ₽ · бочонок №${x.ball}</div>`).join("")}</div>`}
+h+=`<div class="panel"><h3>База участников: зарегистрировано ${reg} из ${P.length}</h3>${reg<WINNERS?`<div class="warn">Для розыгрыша нужно минимум ${WINNERS} билетов.</div>`:""}<p>Организатор: <b>Абрамкин Н.А.</b> (не участвует). Аккаунты созданы: <b>${na}</b> из ${P.length}.</p>
+<div class="row" style="margin-bottom:12px"><button class="btn sm" onclick="exportCsv()">CSV</button>${ST.test?`<button class="btn sm" onclick="resetTest()">Сбросить тест</button>`:""}<button class="btn sm" onclick="ATOK='';sessionStorage.removeItem('o6a');ST.admin=false;stopAuto();renderAll()">Выйти</button></div>
+<table class="tbl"><tr><th>№</th><th>Участник</th><th>Аккаунт</th><th>Билет</th><th>Рег. №</th><th>Время</th><th></th></tr>
+${P.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${p.acct?"создан":"—"}</td><td class="${p.has?"ok":"no"}">${p.has?"✔":"✖"}</td><td>${p.n||""}</td><td>${p.t?fmt(p.t):""}</td><td>${p.acct?`<button class="btn sm" onclick="resetPw(${JSON.stringify(p.name).replace(/"/g,"&quot;")})">Сбросить пароль</button>`:""}</td></tr>`).join("")}</table></div>`;
+if(ST.started){const r=radar();if(r&&r.length)h+=`<div class="panel"><h3>Радар: сколько осталось до победы</h3><table class="tbl"><tr><th>Участник</th><th>Осталось</th><th>Нужные числа</th></tr>${r.slice(0,12).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.left}</td><td>${x.need.join(", ")}</td></tr>`).join("")}</table></div>`}
+el.innerHTML=h}
+function openView(){const u=location.href.split("#")[0].split("?")[0]+"?view=1";if(!window.open(u,"orit6view","width=1280,height=800"))alert("Браузер заблокировал окно. Разрешите всплывающие окна.")}
+function renderView(){let h=`<div class="wrap"><header><div class="logo"><i>15<br>из 90</i><div><h1>Новогодний розыгрыш ОРИТ 6</h1><div class="sub">Прямой эфир</div></div></div>${PRIZEHTML}</header>`;
+if(!ST.started){h+=`<div class="panel center hero"><div class="pill">РОЗЫГРЫШ СКОРО НАЧНЁТСЯ</div><div class="ball">?</div><div class="gar">Билетов в игре: <b>${ST.participants.filter(p=>p.has).length}</b></div></div>`}
+else h+=drawBlocks(true).replace("__CTRL__","");
+$("vw").innerHTML=h+`</div>`}
+let AC=null;function beep(f,d,t0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+(t0||0);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.start(s);o.stop(s+d+.05)}catch(e){}}
+function fanfare(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>beep(f,.28,i*.16))}
+function confetti(){const c=$("cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#ffd23f","#e8650c","#2f9e0f","#ffffff","#d35400"];
+const p=Array.from({length:220},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,w:6+Math.random()*8,h:8+Math.random()*10,v:2+Math.random()*4,r:Math.random()*6,s:(Math.random()-.5)*.3,col:cols[Math.random()*5|0],dx:(Math.random()-.5)*2}));
+let t=0;(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.v;q.x+=q.dx;q.r+=q.s;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.col;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore()});if(++t<420)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+let flash=null;function announce(nw,final){fanfare();confetti();
+const t=nw.map(x=>x.name).join(", ");const old=document.title;let k=0;clearInterval(flash);flash=setInterval(()=>{document.title=(k++%2?"🏆 ПОБЕДИТЕЛЬ: "+t:old);if(k>40){clearInterval(flash);document.title=old}},800);
+try{if('Notification' in window&&Notification.permission==='granted')new Notification("Есть победитель!",{body:t+" — "+PRIZE.toLocaleString("ru")+" ₽"})}catch(e){}
+const o=$("ov");o.classList.remove("hide");
+o.innerHTML=`<div><div style="font-size:54px">🏆</div><h2>${final?"Все 5 победителей определены!":"У нас есть победитель!"}</h2>${nw.map(x=>`<div class="nm">${esc(x.name)}</div><div class="pz">Место ${x.place} · ${PRIZE.toLocaleString("ru")} ₽ · бочонок №${x.ball}</div>`).join("")}
+${final?`<textarea readonly onclick="this.select()" style="margin-top:18px;min-height:110px;font-size:13px">${esc(summary())}</textarea>`:""}
+<div class="row" style="justify-content:center;margin-top:22px"><button class="btn gold" onclick="$('ov').classList.add('hide');clearInterval(flash)">${final?"Закрыть":"Продолжить розыгрыш"}</button></div></div>`}
+function summary(){return "Розыгрыш ОРИТ 6 — победители:\n"+D().w.map(x=>x.place+". "+x.name+" — "+PRIZE.toLocaleString("ru")+" ₽ (бочонок №"+x.ball+")").join("\n")+"\nОтпечаток секрета: "+ST.commit}
+function announceSuper(sl){fanfare();confetti();const o=$("ov");o.classList.remove("hide");
+o.innerHTML=`<div><div style="font-size:60px">💎</div><h2>СУПЕРПРИЗ ${SUPER.toLocaleString("ru")} ₽!</h2>${sl.map(x=>`<div class="nm">${esc(x)}</div>`).join("")}<div class="pz">Угадал(и) все 15 чисел за 15 бочонков</div><div class="row" style="justify-content:center;margin-top:22px"><button class="btn gold" onclick="$('ov').classList.add('hide')">Продолжить</button></div></div>`}
+["t1","t2","t3","t4","t5"].forEach((id,i)=>$(id).onclick=()=>{["t1","t2","t3","t4","t5"].forEach((x,j)=>{$(x).classList.toggle("on",i==j);$("p"+(j+1)).classList.toggle("hide",i!=j)});if(ST){if(i==0)r1();if(i==1)r2();if(i==4)r5()}});
+if(VIEW){document.querySelector(".wrap").classList.add("hide");$("vw").classList.remove("hide");document.title="Розыгрыш ОРИТ 6 — показ"}
+else{r3();r4()}
+poll();
+</script></body></html>
